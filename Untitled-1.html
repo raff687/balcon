@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabañas Balcón al Dique - San Francisco del Monte de Oro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+         :root {
+            --primary: #4a5d4e;
+            --secondary: #d4a373;
+            --accent: #fefae0;
+            --soft-cream: #fdfaf5;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Foto de portada con el atardecer real */
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('IMG-20260212-WA0003.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+        }
+        
+        .stone-texture {
+            background-color: #f8f5f2;
+            background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width .3s;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+        
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out;
+            transform: translateX(100%);
+        }
+        
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            box-shadow: 0 15px 35px rgba(212, 163, 115, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .service-img-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 1.5rem;
+            border: 3px solid var(--secondary);
+            padding: 2px;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-img-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body class="text-gray-800 overflow-x-hidden">
+
+    <!-- Navegación -->
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl md:text-2xl font-bold text-[#4a5d4e]">CABAÑAS <span class="text-[#d4a373]">BALCÓN AL DIQUE</span></span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#inicio" class="nav-link px-3 py-2 font-medium text-sm uppercase tracking-wider">Inicio</a>
+                        <a href="#cabanas" class="nav-link px-3 py-2 font-medium text-sm uppercase tracking-wider">Cabañas</a>
+                        <a href="#servicios" class="nav-link px-3 py-2 font-medium text-sm uppercase tracking-wider">Servicios</a>
+                        <a href="#contacto" class="bg-[#4a5d4e] text-white px-6 py-2 rounded-full hover:bg-[#3a4a3e] transition text-sm font-bold uppercase tracking-wider">Reservar</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-600 focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menú Móvil -->
+    <div id="mobile-menu" class="fixed inset-0 z-[60] bg-[#4a5d4e] text-white md:hidden flex flex-col items-center justify-center space-y-8 text-2xl font-semibold">
+        <button id="close-menu" class="absolute top-6 right-6 text-3xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#inicio" class="mobile-link">Inicio</a>
+        <a href="#cabanas" class="mobile-link">Nuestras Cabañas</a>
+        <a href="#servicios" class="mobile-link">Servicios</a>
+        <a href="#contacto" class="bg-[#d4a373] px-8 py-3 rounded-full mobile-link">Reservar Ahora</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-bg flex items-center justify-center text-center text-white pt-20">
+        <div class="px-4">
+            <span class="inline-block bg-[#d4a373] text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-lg">San Francisco del Monte de Oro</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 drop-shadow-xl text-white">Tu balcón natural al dique</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto drop-shadow-lg font-light italic text-white/95">Paz, montaña y atardeceres inolvidables en San Luis.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#cabanas" class="bg-[#d4a373] hover:bg-[#bc8a5f] text-white px-10 py-4 rounded-full font-bold text-lg transition shadow-2xl uppercase tracking-widest">Ver Cabañas</a>
+                <a href="#contacto" class="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white px-10 py-4 rounded-full font-bold text-lg transition border border-white/30 uppercase tracking-widest">Consultar Disponibilidad</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="py-20 px-4 max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+        <div>
+            <span class="text-[#d4a373] font-bold tracking-widest uppercase text-xs mb-2 block">Ubicación Privilegiada</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-[#4a5d4e] mb-6">Piedra y modernidad frente al lago</h2>
+            <p class="text-lg leading-relaxed text-gray-600 mb-8 font-light">
+                Ubicados estratégicamente sobre la ruta que une <strong>San Francisco del Monte de Oro</strong> con <strong>La Carolina</strong>, nuestro complejo ofrece una vista inigualable al dique Las Palmeras.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="flex items-center space-x-4 bg-[#fdfaf5] p-5 rounded-2xl border border-orange-100">
+                    <i class="fas fa-map-marker-alt text-[#d4a373] text-xl"></i>
+                    <span class="text-sm font-bold text-[#4a5d4e]">Frente al Dique</span>
+                </div>
+                <div class="flex items-center space-x-4 bg-[#fdfaf5] p-5 rounded-2xl border border-orange-100">
+                    <i class="fas fa-mountain text-[#d4a373] text-xl"></i>
+                    <span class="text-sm font-bold text-[#4a5d4e]">Ruta a La Carolina</span>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-[3rem] overflow-hidden shadow-2xl relative">
+            <img src="IMG-20260207-WA0133.jpg" alt="Cabaña de Piedra exterior" class="w-full h-full object-cover aspect-video">
+            <div class="absolute inset-0 border-[15px] border-white/10 rounded-[3rem] pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- Cabañas -->
+    <section id="cabanas" class="py-24 bg-[#fefae0]/30 stone-texture">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-[#4a5d4e]">Nuestras Unidades</h2>
+                <div class="w-24 h-1 bg-[#d4a373] mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-lg card-hover">
+                    <div class="h-72 overflow-hidden">
+                        <img src="IMG-20260210-WA0087.jpg" alt="Dormitorio Cabaña con sommier" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-10 text-center">
+                        <h3 class="text-2xl font-bold mb-2 text-[#4a5d4e]">Dormitorios</h3>
+                        <p class="text-[#d4a373] font-bold text-sm mb-4 uppercase tracking-tighter"><i class="fas fa-bed mr-2"></i> Sommiers de Calidad</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">Habitaciones con paredes de piedra natural que mantienen la temperatura ideal.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-lg card-hover lg:-translate-y-8">
+                    <div class="h-72 overflow-hidden">
+                        <img src="IMG-20260210-WA0114.jpg" alt="Vista al dique desde ventana" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-10 text-center">
+                        <h3 class="text-2xl font-bold mb-2 text-[#4a5d4e]">Vistas</h3>
+                        <p class="text-[#d4a373] font-bold text-sm mb-4 uppercase tracking-tighter"><i class="fas fa-eye mr-2"></i> Ventanales al Dique</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">Despertá con el reflejo del sol sobre el agua desde la comodidad de tu cuarto.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-[2.5rem] overflow-hidden shadow-lg card-hover">
+                    <div class="h-72 overflow-hidden">
+                        <img src="IMG-20260210-WA0108.jpg" alt="Baño moderno diseño piedra" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-10 text-center">
+                        <h3 class="text-2xl font-bold mb-2 text-[#4a5d4e]">Baños</h3>
+                        <p class="text-[#d4a373] font-bold text-sm mb-4 uppercase tracking-tighter"><i class="fas fa-shower mr-2"></i> Grifería de Primera</p>
+                        <p class="text-gray-500 text-sm leading-relaxed">Diseño moderno con bachas de apoyo y terminaciones en piedra y madera.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios Corregidos con Fotos Reales -->
+    <section id="servicios" class="py-24 bg-[#fdfaf5]">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <span class="text-[#d4a373] font-bold tracking-[0.3em] uppercase text-xs">Tu Estadía</span>
+                <h2 class="text-4xl md:text-5xl font-bold text-[#4a5d4e] mt-2 italic">Comodidades de Campo</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Pileta -->
+                <div class="service-card text-center">
+                    <div class="service-img-circle">
+                        <img src="https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&q=80&w=200&h=200" alt="Pileta exterior">
+                    </div>
+                    <h4 class="font-bold text-xl text-[#4a5d4e] mb-2">Pileta</h4>
+                    <p class="text-gray-500 text-sm italic">Con deck y vistas panorámicas al lago.</p>
+                </div>
+
+                <!-- Parrilla -->
+                <div class="service-card text-center">
+                    <div class="service-img-circle">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=200&h=200" alt="Zona de parrilla">
+                    </div>
+                    <h4 class="font-bold text-xl text-[#4a5d4e] mb-2">Parrilla</h4>
+                    <p class="text-gray-500 text-sm italic">Cada unidad cuenta con su asador individual.</p>
+                </div>
+
+                <!-- Cochera Cubierta (Foto Real de la entrada) -->
+                <div class="service-card text-center">
+                    <div class="service-img-circle">
+                        <img src="IMG-20260207-WA0155.jpg" alt="Cochera cubierta rústica">
+                    </div>
+                    <h4 class="font-bold text-xl text-[#4a5d4e] mb-2">Cochera Cubierta</h4>
+                    <p class="text-gray-500 text-sm italic">Protección y comodidad para tu vehículo.</p>
+                </div>
+
+                <!-- Pet Friendly -->
+                <div class="service-card text-center">
+                    <div class="service-img-circle">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=200&h=200" alt="Mascota bienvenida">
+                    </div>
+                    <h4 class="font-bold text-xl text-[#4a5d4e] mb-2">Pet Friendly</h4>
+                    <p class="text-gray-500 text-sm italic">Tu amigo de 4 patas es parte del viaje.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section class="py-2 w-full grid grid-cols-2 md:grid-cols-5 bg-gray-100">
+        <div class="h-64 overflow-hidden"><img src="IMG-20260207-WA0155.jpg" alt="Fachada ingreso" class="w-full h-full object-cover hover:scale-110 transition duration-700"></div>
+        <div class="h-64 overflow-hidden"><img src="IMG-20260210-WA0114.jpg" alt="Interior con vista" class="w-full h-full object-cover hover:scale-110 transition duration-700"></div>
+        <div class="h-64 overflow-hidden"><img src="IMG-20260208-WA0117.jpg" alt="Atardecer naranja" class="w-full h-full object-cover hover:scale-110 transition duration-700"></div>
+        <div class="h-64 overflow-hidden"><img src="IMG-20260208-WA0105.jpg" alt="Sol en la montaña" class="w-full h-full object-cover hover:scale-110 transition duration-700"></div>
+        <div class="h-64 overflow-hidden"><img src="IMG_20260212_083212.jpg" alt="Dique Las Palmeras" class="w-full h-full object-cover hover:scale-110 transition duration-700"></div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-24 bg-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl font-bold text-[#4a5d4e] mb-4">¿Consultas por fechas?</h2>
+            <p class="text-gray-500 mb-12 text-lg font-light">Estamos online para responderte y coordinar tu reserva.</p>
+
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://wa.me/tu_numero" target="_blank" class="flex items-center space-x-3 bg-[#25D366] text-white px-10 py-5 rounded-full shadow-2xl hover:scale-105 transition w-full sm:w-auto justify-center">
+                    <i class="fab fa-whatsapp text-2xl"></i>
+                    <span class="font-bold tracking-widest uppercase text-sm">WhatsApp</span>
+                </a>
+                <a href="https://instagram.com/tu_usuario" target="_blank" class="flex items-center space-x-3 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] text-white px-10 py-5 rounded-full shadow-2xl hover:scale-105 transition w-full sm:w-auto justify-center">
+                    <i class="fab fa-instagram text-2xl"></i>
+                    <span class="font-bold tracking-widest uppercase text-sm">Instagram</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#4a5d4e] py-16 text-white/70">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-white font-serif text-2xl mb-4 tracking-widest">CABAÑAS BALCÓN AL DIQUE</p>
+            <p class="text-sm font-light mb-8 italic">San Francisco del Monte de Oro, San Luis, Argentina.</p>
+            <div class="h-px bg-white/10 max-w-xs mx-auto mb-8"></div>
+            <p class="text-[10px] uppercase tracking-[0.4em] font-bold">&copy; 2026 - Experiencia San Francisco</p>
+        </div>
+    </footer>
+
+    <script>
+        const btnOpen = document.getElementById('mobile-menu-button');
+        const btnClose = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('active');
+            document.body.classList.toggle('overflow-hidden');
+        };
+
+        btnOpen.addEventListener('click', toggleMenu);
+        btnClose.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+
+</html>
